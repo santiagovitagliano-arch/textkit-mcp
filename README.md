@@ -2,7 +2,7 @@
 
 <img src="logo-400.png" alt="TextKit logo" width="96" height="96">
 
-TextKit (textkit.tech) runs a remote MCP server with 13 read-only text tools: exact word, character and token counts, context-window checks, token-exact text splitting, AI text cleanup, invisible character detection, em dash removal, case conversion, keyword density, subtitles to text, and JSON validation and repair.
+TextKit (textkit.tech) runs a remote MCP server with 26 read-only text tools: exact word, character and token counts, context-window checks, token-exact text splitting, AI text cleanup, invisible character detection, em dash removal, case conversion, keyword density, subtitles to text, JSON validation and repair, line-by-line diffs, hashes, Base64, binary and URL slugs, JSON, CSV and Markdown tables, readability scores, email extraction, line operations, words overused by AI, LinkedIn formatting, social threads, APA 7 citations, email spam-trigger checks and Roman numerals.
 
 A language model sees tokens, not letters, so its own counts are guesses. These tools count with code and return the exact result as JSON.
 
@@ -34,6 +34,19 @@ Every tool is read-only (`readOnlyHint: true`, `destructiveHint: false`) and ret
 | `repair_json` | Rebuild broken JSON as valid JSON and list every change with its line and column (commas, quotes, unquoted keys, comments, Python and JavaScript literals, truncated JSON, JSON Lines). |
 | `token_budget` | Estimate the tokens a text uses in current OpenAI GPT-6.x, Anthropic Claude 5.x and Google Gemini 4 models and whether it fits each context window after reserving room for the answer. Estimates are labelled with their method. |
 | `pack_context` | Fit several documents into one prompt within a token budget or a model's context window; reports which documents were included, truncated or dropped. |
+| `compare_texts` | Line-by-line difference between two versions of a text: added and removed lines with their line numbers, counts and a diff listing. |
+| `hash_text` | MD5, SHA-1, SHA-256 and SHA-512 hex digests of a text's UTF-8 bytes, equal to `md5sum` / `sha256sum` of the same bytes. |
+| `encode_decode` | Base64 encode and decode (standard or URL-safe), binary encode and decode, and URL slugs (accents transliterated, optional stop-word removal). |
+| `convert_table` | Convert a table between JSON, CSV or TSV and a Markdown (GitHub) table, with correct quoting and escaping. |
+| `readability` | Flesch Reading Ease, Flesch-Kincaid Grade, Gunning Fog and SMOG for English text, with the counts behind them. |
+| `extract_emails` | Find every email address in a text (optionally decoding forms like `name [at] site [dot] com`), de-duplicate and sort, with a count per domain. |
+| `line_tools` | Line-based edits by operation: remove duplicates, sort, find and replace (plain or regex), remove line breaks, remove spaces, add a prefix or suffix. |
+| `check_ai_words` | Count the words that large language models made far more common (315 words from Kobak et al. 2025), plus em dashes; counts only, never a verdict on who wrote the text. |
+| `format_linkedin` | Turn Markdown into the Unicode bold, italic and monospace letters LinkedIn displays, remove that styling or make lists; length checked against the 3,000-character limit. |
+| `make_thread` | Split a long text into numbered posts for X, Bluesky, Threads or Mastodon, each within the platform's own limit counted its own way. |
+| `cite_apa` | APA 7th edition reference plus parenthetical and narrative citations for a journal article, book, chapter, web page, YouTube video or report (English or Spanish conventions). |
+| `check_spam` | Review an email's subject and body the way spam filters look at it: trigger phrases (English and Spanish), capitals, links, images, hidden text, unfilled placeholders and spintax. |
+| `roman_numerals` | Numbers to Roman numerals and back (up to 3,999,999 with the vinculum), validation with a reason, and dates in Roman numerals. |
 
 Example: `count_tokens` with the text `How many tokens is this sentence?` returns:
 
