@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "tech.textkit/textkit",
+  "description": "Exact word, character and OpenAI token counts, token-exact text splitting and AI text cleanup.",
+  "title": "TextKit",
+  "version": "1.0.0",
+  "websiteUrl": "https://textkit.tech/agents",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://textkit.tech/mcp"
+    }
+  ]
+}
