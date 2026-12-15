@@ -1,5 +1,7 @@
 # TextKit MCP server
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/santiagovitagliano-arch-textkit-mcp-u39m68?v=344b898ac32149efeca06d742ec6887b&variant=verified)](https://m8ven.ai/mcp/santiagovitagliano-arch-textkit-mcp-u39m68?s=readme)
+
 <img src="logo-400.png" alt="TextKit logo" width="96" height="96">
 
 TextKit (textkit.tech) runs a remote MCP server with 26 read-only text tools: exact word, character and token counts, context-window checks, token-exact text splitting, AI text cleanup, invisible character detection, em dash removal, case conversion, keyword density, subtitles to text, JSON validation and repair, line-by-line diffs, hashes, Base64, binary and URL slugs, JSON, CSV and Markdown tables, readability scores, email extraction, line operations, words overused by AI, LinkedIn formatting, social threads, APA 7 citations, email spam-trigger checks and Roman numerals.
