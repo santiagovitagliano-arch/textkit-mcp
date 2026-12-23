@@ -50,7 +50,7 @@ Every tool is read-only (`readOnlyHint: true`, `destructiveHint: false`) and ret
 | `check_spam` | Review an email's subject and body the way spam filters look at it: trigger phrases (English and Spanish), capitals, links, images, hidden text, unfilled placeholders and spintax. |
 | `roman_numerals` | Numbers to Roman numerals and back (up to 3,999,999 with the vinculum), validation with a reason, and dates in Roman numerals. |
 | `count_mcp_tools` | Measure how many tokens an MCP server's tool list takes in a model's context window: total, share of the window and one row per tool, heaviest first. Pass the JSON of a `tools/list` answer; estimates, labelled with their method. |
-| `chat_handoff` | Move a chat that got too long to a new one: a prompt for the old chat and the opening message for the new one, with amounts, dates, links and file names kept word for word. |
+| `chat_handoff` | Build the opening message for a new chat from a short list of decisions and notes, with amounts, dates, links and file names kept word for word. It never needs the conversation itself. |
 
 Example: `count_tokens` with the text `How many tokens is this sentence?` returns:
 

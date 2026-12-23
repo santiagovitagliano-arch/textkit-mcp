@@ -3,7 +3,7 @@
   "name": "tech.textkit/textkit",
   "title": "TextKit",
   "description": "Exact word, character and token counts, text splitting, cleanup, diffs, hashes and conversions.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "websiteUrl": "https://textkit.tech/agents",
   "repository": {
     "url": "https://github.com/santiagovitagliano-arch/textkit-mcp",
