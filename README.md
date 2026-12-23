@@ -4,7 +4,7 @@
 
 <img src="logo-400.png" alt="TextKit logo" width="96" height="96">
 
-TextKit (textkit.tech) runs a remote MCP server with 26 read-only text tools: exact word, character and token counts, context-window checks, token-exact text splitting, AI text cleanup, invisible character detection, em dash removal, case conversion, keyword density, subtitles to text, JSON validation and repair, line-by-line diffs, hashes, Base64, binary and URL slugs, JSON, CSV and Markdown tables, readability scores, email extraction, line operations, words overused by AI, LinkedIn formatting, social threads, APA 7 citations, email spam-trigger checks and Roman numerals.
+TextKit (textkit.tech) runs a remote MCP server with 28 read-only text tools: exact word, character and token counts, context-window checks, token-exact text splitting, AI text cleanup, invisible character detection, em dash removal, case conversion, keyword density, subtitles to text, JSON validation and repair, line-by-line diffs, hashes, Base64, binary and URL slugs, JSON, CSV and Markdown tables, readability scores, email extraction, line operations, words overused by AI, LinkedIn formatting, social threads, APA 7 citations, email spam-trigger checks and Roman numerals.
 
 A language model sees tokens, not letters, so its own counts are guesses. These tools count with code and return the exact result as JSON.
 
@@ -26,7 +26,7 @@ Every tool is read-only (`readOnlyHint: true`, `destructiveHint: false`) and ret
 | `count_text` | Words, user-perceived characters (grapheme clusters), characters without spaces, code points, UTF-16 units, UTF-8 bytes, sentences, paragraphs, lines, unique words, reading and speaking time, X (Twitter) weighted length, and remaining characters for X, Instagram, LinkedIn, SMS, Facebook and TikTok. |
 | `count_tokens` | Exact OpenAI token count with `o200k_base` or `cl100k_base` (tiktoken byte pair encoding). Covers GPT-5 and earlier OpenAI models; for GPT-6, Claude or Gemini use `token_budget`. |
 | `split_text` | Split text into parts by characters, words, exact o200k tokens, sentences, paragraphs, lines, or N equal parts, with optional overlap, whole-sentence and whole-word packing and `[1/N]` labels. |
-| `clean_ai_text` | Clean chatbot output: strip Markdown (or convert it to HTML), replace em dashes, straighten smart quotes, remove emoji and hidden Unicode characters, drop filler lines, tidy spaces. |
+| `clean_ai_text` | Clean chatbot output: strip Markdown (or convert it to HTML), replace em dashes, straighten smart quotes, remove emoji and hidden Unicode characters, tidy spaces; on request, remove the greeting and sign-off lines. |
 | `find_invisible_characters` | List zero-width, special space, bidirectional, tag, variation selector and control characters with code point and count, and return the text without them. |
 | `remove_em_dashes` | Replace em dashes (and spaced en dashes) with commas, periods, colons, hyphens or spaces; paired dashes become commas or parentheses. |
 | `convert_case` | UPPER, lower, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE or aLtErNaTe. |
@@ -49,6 +49,8 @@ Every tool is read-only (`readOnlyHint: true`, `destructiveHint: false`) and ret
 | `cite_apa` | APA 7th edition reference plus parenthetical and narrative citations for a journal article, book, chapter, web page, YouTube video or report (English or Spanish conventions). |
 | `check_spam` | Review an email's subject and body the way spam filters look at it: trigger phrases (English and Spanish), capitals, links, images, hidden text, unfilled placeholders and spintax. |
 | `roman_numerals` | Numbers to Roman numerals and back (up to 3,999,999 with the vinculum), validation with a reason, and dates in Roman numerals. |
+| `count_mcp_tools` | Measure how many tokens an MCP server's tool list takes in a model's context window: total, share of the window and one row per tool, heaviest first. Pass the JSON of a `tools/list` answer; estimates, labelled with their method. |
+| `chat_handoff` | Move a chat that got too long to a new one: a prompt for the old chat and the opening message for the new one, with amounts, dates, links and file names kept word for word. |
 
 Example: `count_tokens` with the text `How many tokens is this sentence?` returns:
 

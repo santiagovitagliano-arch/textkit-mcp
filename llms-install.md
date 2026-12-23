@@ -57,7 +57,7 @@ Use the client's own format for a remote Streamable HTTP server with the URL `ht
 
 ## Step 2: Check the connection
 
-The client should list 26 tools: `count_text`, `count_tokens`, `split_text`, `clean_ai_text`, `find_invisible_characters`, `remove_em_dashes`, `convert_case`, `keyword_density`, `subtitles_to_text`, `validate_json`, `repair_json`, `token_budget`, `pack_context`, `compare_texts`, `hash_text`, `encode_decode`, `convert_table`, `readability`, `extract_emails`, `line_tools`, `check_ai_words`, `format_linkedin`, `make_thread`, `cite_apa`, `check_spam`, `roman_numerals`.
+The client should list 28 tools: `count_text`, `count_tokens`, `split_text`, `clean_ai_text`, `find_invisible_characters`, `remove_em_dashes`, `convert_case`, `keyword_density`, `subtitles_to_text`, `validate_json`, `repair_json`, `token_budget`, `pack_context`, `compare_texts`, `hash_text`, `encode_decode`, `convert_table`, `readability`, `extract_emails`, `line_tools`, `check_ai_words`, `format_linkedin`, `make_thread`, `cite_apa`, `check_spam`, `roman_numerals`, `count_mcp_tools`, `chat_handoff`.
 
 A quick test: call `count_tokens` with the text `How many tokens is this sentence?`. The answer is `{"tokens": 7, "encoding": "o200k_base", "characters": 33, "characters_per_token": 4.71}`.
 
