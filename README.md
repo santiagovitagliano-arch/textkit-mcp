@@ -29,7 +29,7 @@ Every tool is read-only (`readOnlyHint: true`, `destructiveHint: false`) and ret
 | `clean_ai_text` | Clean chatbot output: strip Markdown (or convert it to HTML), replace em dashes, straighten smart quotes, remove emoji and hidden Unicode characters, tidy spaces; on request, remove the greeting and sign-off lines. |
 | `find_invisible_characters` | List zero-width, special space, bidirectional, tag, variation selector and control characters with code point and count, and return the text without them. |
 | `remove_em_dashes` | Replace em dashes (and spaced en dashes) with commas, periods, colons, hyphens or spaces; paired dashes become commas or parentheses. |
-| `convert_case` | UPPER, lower, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE or aLtErNaTe. |
+| `convert_case` | UPPER, lower, Title Case (English and Spanish), Sentence case, aLtErNaTe, and code styles that convert into each other: camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE. |
 | `keyword_density` | Every word or 2- or 3-word phrase by count and density, with English and Spanish stop words hidden from the table but kept in the total, and an optional target keyword. |
 | `subtitles_to_text` | Turn SRT, WebVTT or SBV subtitles (including YouTube auto-captions) into a clean transcript. |
 | `validate_json` | Check JSON against RFC 8259: the first error with a code, line, column and a plain explanation, plus warnings and stats. |
@@ -40,7 +40,7 @@ Every tool is read-only (`readOnlyHint: true`, `destructiveHint: false`) and ret
 | `hash_text` | MD5, SHA-1, SHA-256 and SHA-512 hex digests of a text's UTF-8 bytes, equal to `md5sum` / `sha256sum` of the same bytes. |
 | `encode_decode` | Base64 encode and decode (standard or URL-safe), binary encode and decode, and URL slugs (accents transliterated, optional stop-word removal). |
 | `convert_table` | Convert a table between JSON, CSV or TSV and a Markdown (GitHub) table, with correct quoting and escaping. |
-| `readability` | Flesch Reading Ease, Flesch-Kincaid Grade, Gunning Fog and SMOG for English text, with the counts behind them. |
+| `readability` | English: Flesch Reading Ease, Flesch-Kincaid Grade, Gunning Fog and SMOG. Spanish: INFLESZ and Fernández Huerta. With the counts behind them. |
 | `extract_emails` | Find every email address in a text (optionally decoding forms like `name [at] site [dot] com`), de-duplicate and sort, with a count per domain. |
 | `line_tools` | Line-based edits by operation: remove duplicates, sort, find and replace (plain or regex), remove line breaks, remove spaces, add a prefix or suffix. |
 | `check_ai_words` | Count the words that large language models made far more common (315 words from Kobak et al. 2025), plus em dashes; counts only, never a verdict on who wrote the text. |
